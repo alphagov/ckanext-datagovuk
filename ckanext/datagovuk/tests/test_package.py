@@ -1,6 +1,5 @@
 from copy import deepcopy
 import json
-# from ckanext.datagovuk.views import dataset
 import pytest
 import six
 from six.moves.urllib.parse import urlparse
@@ -13,7 +12,7 @@ from ckan.lib.helpers import url_for
 import ckan.plugins
 from ckan import model
 from ckan.lib.search import PackageSearchIndex
-from ckan.tests import factories , helpers
+from ckan.tests import factories, helpers
 
 
 @pytest.fixture
@@ -220,33 +219,6 @@ class TestPackageController:
         }, follow_redirects=False)
 
         assert '/dataset/edit/' in response.headers['location']
-
-    @pytest.mark.skip("Skipping this test as it is a duplicate of an existing CKAN package test")
-    def test_previous_button_populates_form(self):
-        user = factories.UserWithToken()
-        env = {"Authorization": user["token"]}
-        app = helpers._get_test_app()
-        name = factories.Dataset.stub().name
-        response = app.post(
-            url_for("dataset.new"),
-            environ_overrides=env,
-            data={
-                "name": name,
-                "save": "",
-                "_ckan_phase": 1
-            },
-            follow_redirects=False)
-        location = _get_location(response)
-        response = app.post(
-            location,
-            environ_overrides=env, 
-            data={
-                "id": "",
-                "save": "go-dataset"
-            }
-        )
-        assert 'name="title"' in response
-        assert f'value="{name}"' in response
 
     ## Test form validation
 
